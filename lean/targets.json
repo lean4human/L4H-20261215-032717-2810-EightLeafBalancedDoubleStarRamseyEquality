@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032717-2810-EightLeafBalancedDoubleStarRamseyEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2f361be6e0c49d2c4234dc8c68136e70c49c3c9796c439e7f9cf43fa9aa9dbbd",
+      "source": {
+        "revision": "422f5eabd7361eacbbdfe984c22accf319e60e17",
+        "path": "README.md",
+        "sha256": "3cf8362017938ac7b0a7fa5f745db1788eb09bd6d246efa5fca8574f498844f0",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, section nine, second sentence of Problem Nine dot One, for eight leaves at each centre.",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the equality question. Trureturing’s blow-up obstruction gives an avoiding colouring for the case of eight leaves per centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出取等问题。Trureturing 的膨胀构造给出每侧八叶时的避开染色。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Decide whether $R_2^3(D(8,8))=18$. Equivalently, prove or disprove that every edge colouring of $K_{18}$ with three available colours contains a copy of $D(8,8)$ for which some one of the three colours is absent from all tree edges.",
+          "title": "Ramsey equality for the balanced double star with eight leaves per centre",
+          "value": "This case determines whether the vertex-count lower bound is attained for the balanced double star with eight leaves at each centre."
+        },
+        "zh": {
+          "statement": "判定 $R_2^3(D(8,8))=18$ 是否成立。等价地，证明或否证如下命题。任意把完全图 $K_{18}$ 的边染成三种可用颜色之一，都存在一个 $D(8,8)$ 副本，使其所有树边共同避开其中某一种颜色。",
+          "title": "每侧八叶的平衡双星是否在树阶取到 Ramsey 数",
+          "value": "本题判定每侧八叶的平衡双星是否达到由顶点数给出的 Ramsey 下界。"
+        }
+      }
+    }
+  }
 }
