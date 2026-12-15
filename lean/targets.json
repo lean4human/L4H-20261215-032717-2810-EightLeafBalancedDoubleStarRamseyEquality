@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2f361be6e0c49d2c4234dc8c68136e70c49c3c9796c439e7f9cf43fa9aa9dbbd",
-      "source": {
-        "revision": "0017564d7c46ad03008801a6814c668edab772e3",
-        "path": "README.md",
-        "sha256": "01e2aef1bfa61b46b13748f15686faaf485ff9baea025ac718248f8c169b7650",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Page seven, section nine, second sentence of Problem Nine dot One, for eight leaves at each centre.",
-        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the equality question. Trureturing’s blow-up obstruction gives an avoiding colouring for the case of eight leaves per centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出取等问题。Trureturing 的膨胀构造给出每侧八叶时的避开染色。"
-      },
       "reading": {
         "en": {
           "statement": "Decide whether $R_2^3(D(8,8))=18$. Equivalently, prove or disprove that every edge colouring of $K_{18}$ with three available colours contains a copy of $D(8,8)$ for which some one of the three colours is absent from all tree edges.",
@@ -36,7 +23,44 @@
           "title": "每侧八叶的平衡双星是否在树阶取到 Ramsey 数",
           "value": "本题判定每侧八叶的平衡双星是否达到由顶点数给出的 Ramsey 下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "K₁₇ 无副本。K₁₈ 副本的单射必为双射。只用一种或两种色的边染色也在全称范围内。三色中的任一色都可成为候选，共有多个缺席色时允许任选一个。",
+        "correspondence": {
+          "conclusion": "判定 R₂³(D(8,8))=18。十七点宿主无法容纳十八点双星，因此等号等价于任意十八点完全图三色边染色都含一个双星副本，全部树边共同避开某色。冻结 Lean 目标表达这一全称性质。",
+          "correspondence": "冻结 README 第 5、28 行分别逐字对应保存的英文、中文题面，均给出 R₂³(D(8,8))=18 及 K₁₈ 上任意三色边染色的普通副本避色陈述。README 第 13 行逐字对应英文假设，登记的中文假设同样规定 D(8,8) 的两组互异八叶、可用颜色无需用尽、边保持单射、可有额外边以及 R₂³(D(8,8))≥18。README 第 9、32 行逐字对应登记的两种来源写法。Target 第 4–10 行定义同一棵树，第 11–13 行依次量化每种染色、一个共用缺席色、一个单射及全部树边。 https://github.com/lean4human/L4H-20261215-032717-2810-EightLeafBalancedDoubleStarRamseyEquality/blob/0017564d7c46ad03008801a6814c668edab772e3/README.md#L5 https://github.com/lean4human/L4H-20261215-032717-2810-EightLeafBalancedDoubleStarRamseyEquality/blob/0017564d7c46ad03008801a6814c668edab772e3/README.md#L28 https://github.com/lean4human/L4H-20261215-032717-2810-EightLeafBalancedDoubleStarRamseyEquality/blob/0017564d7c46ad03008801a6814c668edab772e3/lean/targets/proposition/Target.lean#L4-L13",
+          "definitions": "论文 Definition 1.1 取令所有染色都有规避至少一色的普通副本的最小完全图阶数。双星由一条中心边与两侧各八条悬挂边组成。色标是三个可用颜色，普通副本只要求树边存在并避开同一色。https://arxiv.org/pdf/2612.18292v1#page=1",
+          "hypotheses": "固定三种可用颜色、两个中心各八叶、十八点完全宿主。染色给每条无向边赋一个色标，可留有未用色标。副本要给整棵树的顶点指定互异的宿主像，允许像顶点之间出现额外边。",
+          "reviewer": "site-review-asXctsxCKhS-W2Lrdozpfrmpi6Z3p_8chrzFD0a2M0c",
+          "scope": "席位取 Problem 9.1 第二句的固定参数 a=8。Trureturing 的十八点坏染色给出 R₂³(D(8,8))≥19，因而完成该等号的否证。论文 Corollary 3.2 同时给出上界 26，合起来只将本题的 Ramsey 数定位在 19 到 26 之间。Problem 9.1 第一问的最小严格超额叶数和第二句其余叶数需要各自的判断。Problem 9.2 的极限存在与上确界刻画有另一题号和独立存档。 https://arxiv.org/pdf/2612.18292v1#page=3 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L120-L125",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh，《On (t-1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1，2026-12-11，第 9 节第 7 页 Problem 9.1 第二句。PDF 原句的数学排版转录为 “Decide whether \\(R_2^3(D(a,a))=2a+2\\) in the remaining balanced cases \\(2\\le a\\le 9\\) and \\(a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}\\).” 这里两段列举共同给出待判定的叶数，a=8 来自第一段。本审核仅取这个固定参数。https://arxiv.org/pdf/2612.18292v1#page=7"
+        },
+        "dependencies": "Target 只导入 Mathlib，使用完全图边标号、颜色子图、有限类型、和类型与单射。Ramsey 等价用原文 Definition 1.1、顶点计数下界及阶数单调性，Corollary 3.2 给出有限上界。反例来源是固定 Trureturing 定理和其 K₁₄ 基础颜色表，数学对应可独立核对。https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L30-L33 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L120-L154 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L310-L373",
+        "domains": "树顶点类型为 Bool ⊕ (Fin 8 ⊕ Fin 8)，宿主为 Fin 18，色标为 Fin 3。染色的对象是无向、不含自环。论文用 1 至 3 编色，固定重标号可互换。",
+        "evidence": {
+          "audit_sha256": "8e43d53587b6ae71636bb858a61f275f21f8d3999752be75b165a34cac6f8428",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ddb3233a18b0e2388bbf2ebe54e6f0629ca985fa8ed76359967995b4d20b8853"
+        },
+        "nonvacuity": "K₁₈ 有实际的边染色与顶点双射。在所有边染为 0 时可取 c=1。上游的另一个染色在 K₁₈ 使用全部三色并逐对排除合格的双星副本，故具有实际反例。",
+        "preparer": "site-publication-0017564d7c46ad03008801a6814c668edab772e3",
+        "reviewer": "site-review-asXctsxCKhS-W2Lrdozpfrmpi6Z3p_8chrzFD0a2M0c",
+        "source_sha256": "01e2aef1bfa61b46b13748f15686faaf485ff9baea025ac718248f8c169b7650",
+        "target_digest": "2f361be6e0c49d2c4234dc8c68136e70c49c3c9796c439e7f9cf43fa9aa9dbbd"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, section nine, second sentence of Problem Nine dot One, for eight leaves at each centre.",
+        "path": "README.md",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the equality question. Trureturing’s blow-up obstruction gives an avoiding colouring for the case of eight leaves per centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出取等问题。Trureturing 的膨胀构造给出每侧八叶时的避开染色。",
+        "revision": "0017564d7c46ad03008801a6814c668edab772e3",
+        "sha256": "01e2aef1bfa61b46b13748f15686faaf485ff9baea025ac718248f8c169b7650"
+      },
+      "state": "ready",
+      "target_digest": "2f361be6e0c49d2c4234dc8c68136e70c49c3c9796c439e7f9cf43fa9aa9dbbd"
     }
   }
 }
